@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>64 Años | María Oscanoa Medina</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Great Vibes, Cinzel, Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome para iconos elegantes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050507',
+            charcoal: '#121216',
+            goldLight: '#FFF0A8',
+            goldBright: '#F5D061',
+            goldMetallic: '#D4AF37',
+            goldDark: '#997A15'
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Cinzel"', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif']
+          }
+        }
+      }
+    };
+    /* Funciones globales definidas en <head> para evitar ReferenceError en img.onerror */
+    window.triggerPhotoUpload = function (inputId) {
+      const input = document.getElementById(inputId);
+      if (input) input.click();
+    };
+    window.loadLocalPhoto = function (event, imgId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById(imgId);
+        if (img) {
+          img.onerror = null;
+          img.src = e.target.result;
+          try {
+            localStorage.setItem('invitacion_maria_' + imgId, e.target.result);
+          } catch (err) {
+            // Ignorar si excede cuota de almacenamiento local
+          }
+        }
+      };
+      reader.readAsDataURL(file);
+    };
+    window.handleImgFallback = function (img, tipo) {
+      if (!img) return;
+      img.onerror = null;
+      try {
+        const saved = localStorage.getItem('invitacion_maria_' + img.id);
+        if (saved) {
+          img.src = saved;
+          return;
+        }
+      } catch (err) {
+        // Ignorar errores de acceso a localStorage
+      }
+      const canvasFb = document.createElement('canvas');
+      const ctxFb = canvasFb.getContext('2d');
+      if (tipo === 'maria') {
+        canvasFb.width = 480;
+        canvasFb.height = 480;
+        const grad = ctxFb.createRadialGradient(240, 200, 30, 240, 240, 240);
+        grad.addColorStop(0, '#262115');
+        grad.addColorStop(1, '#08080B');
+        ctxFb.fillStyle = grad;
+        ctxFb.fillRect(0, 0, 480, 480);
+        ctxFb.strokeStyle = '#D4AF37';
+        ctxFb.lineWidth = 4;
+        ctxFb.beginPath();
+        ctxFb.arc(240, 240, 224, 0, Math.PI * 2);
+        ctxFb.stroke();
+        ctxFb.fillStyle = '#F5D061';
+        ctxFb.font = 'bold 26px Georgia, serif';
+        ctxFb.textAlign = 'center';
+        ctxFb.fillText('María Oscanoa Medina', 240, 200);
+        ctxFb.fillStyle = '#FFF0A8';
+        ctxFb.font = 'bold 16px sans-serif';
+        ctxFb.fillText('Tocar para subir foto de María', 240, 245);
+        ctxFb.fillStyle = '#A8A29E';
+        ctxFb.font = '13px sans-serif';
+        ctxFb.fillText('Se guardará automáticamente en esta página', 240, 272);
+      } else if (tipo === 'orquesta') {
+        canvasFb.width = 800;
+        canvasFb.height = 460;
+        const grad = ctxFb.createLinearGradient(0, 0, 800, 460);
+        grad.addColorStop(0, '#1B102E');
+        grad.addColorStop(0.5, '#0D0B14');
+        grad.addColorStop(1, '#261C0A');
+        ctxFb.fillStyle = grad;
+        ctxFb.fillRect(0, 0, 800, 460);
+        ctxFb.fillStyle = '#FFF0A8';
+        ctxFb.font = 'bold 38px Georgia, serif';
+        ctxFb.textAlign = 'center';
+        ctxFb.fillText('LA GRAN PREMIER DEL PERÚ', 400, 200);
+        ctxFb.fillStyle = '#F5D061';
+        ctxFb.font = 'italic 24px Georgia, serif';
+        ctxFb.fillText('¡La música que te hace vibrar!', 400, 248);
+        ctxFb.fillStyle = '#A8A29E';
+        ctxFb.font = '15px sans-serif';
+        ctxFb.fillText('Usa "Cargar foto orquesta" para mostrar el afiche oficial', 400, 310);
+      } else {
+        canvasFb.width = 800;
+        canvasFb.height = 450;
+        ctxFb.fillStyle = '#141419';
+        ctxFb.fillRect(0, 0, 800, 450);
+        ctxFb.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+        ctxFb.lineWidth = 3;
+        ctxFb.strokeRect(20, 20, 760, 410);
+        ctxFb.fillStyle = '#F5D061';
+        ctxFb.font = 'bold 28px Georgia, serif';
+        ctxFb.textAlign = 'center';
+        ctxFb.fillText('Av. Huaytapallana 582', 400, 195);
+        ctxFb.fillStyle = '#E7E5E4';
+        ctxFb.font = '20px sans-serif';
+        ctxFb.fillText('Ref. 3 Esquinas - Uñas, Huancayo', 400, 238);
+        ctxFb.fillStyle = '#A8A29E';
+        ctxFb.font = '16px sans-serif';
+        ctxFb.fillText('Toca aquí o en "Cargar foto del local" para ver la fachada', 400, 290);
+      }
+      img.src = canvasFb.toDataURL('image/png');
+    };
+  </script>
+  <style>
+    /* Fondo nocturno de lujo con destellos sutiles */
+    body {
+      background-color: #050507;
+      color: #F8F5EE;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+    /* Degradado metálico dorado para textos */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #FFF0A8 0%, #F5D061 35%, #D4AF37 70%, #FFF0A8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shineText 5s linear infinite;
+    }
+    @keyframes shineText {
+      to {
+        background-position: 200% center;
+      }
+    }
+    /* Efecto de luces de marquesina para la orquesta */
+    .marquee-glow {
+      text-shadow:
+        0 0 8px rgba(255, 240, 168, 0.85),
+        0 0 18px rgba(245, 208, 97, 0.65),
+        0 0 3
